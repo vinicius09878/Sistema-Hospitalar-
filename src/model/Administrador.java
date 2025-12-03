@@ -1,0 +1,43 @@
+package model;
+
+import java.time.LocalDate;
+
+public class Administrador {
+    private int id;
+    private String nome;
+    private String email;
+    private String cpf;
+    private String chaveAcesso;
+    private String telefone;
+    private String senha;
+    private LocalDate nascimento;
+    private String endereco;
+
+    // getters e setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) { this.nome = nome; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getCpf() { return cpf; }
+    public void setCpf(String cpf) { this.cpf = cpf; }
+
+    public String getChaveAcesso() { return chaveAcesso; }
+    public void setChaveAcesso(String chaveAcesso) { this.chaveAcesso = chaveAcesso; }
+
+    public String getTelefone() { return telefone; }
+    public void setTelefone(String telefone) { this.telefone = telefone; }
+
+    public String getSenha() { return senha; }
+    public void setSenha(String senha) { this.senha = senha; }
+
+    public LocalDate getNascimento() { return nascimento; }
+    public void setNascimento(LocalDate nascimento) { this.nascimento = nascimento; }
+
+    public String getEndereco() { return endereco; }
+    public void setEndereco(String endereco) { this.endereco = endereco; }
+}
