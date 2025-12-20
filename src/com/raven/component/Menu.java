@@ -12,10 +12,10 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
 import javax.swing.JFrame;
 
-
 public class Menu extends javax.swing.JPanel {
 
     private EventMenuSelected event;
+    private int x, y;
 
     public void addEventMenuSelected(EventMenuSelected event) {
         this.event = event;
@@ -27,23 +27,55 @@ public class Menu extends javax.swing.JPanel {
         setOpaque(false);
         listMenu1.setOpaque(false);
         init();
-        
+        listMenu1.setFont(new java.awt.Font("sansserif", 0, 16));
+
     }
 
     private void init() {
-    listMenu1.addItem(new Model_Menu("2", "Medicos", Model_Menu.MenuType.MENU));
-    listMenu1.addItem(new Model_Menu("1", "Pacientes", Model_Menu.MenuType.MENU));
-    listMenu1.addItem(new Model_Menu("4", "Recepcionista", Model_Menu.MenuType.MENU));
 
-    // Adiciona 9 itens vazios
-    for (int i = 0; i <12; i++) {
-        listMenu1.addItem(new Model_Menu("", "", Model_Menu.MenuType.EMPTY));
+        // ========== MENU PRINCIPAL ==========
+
+        listMenu1.addItem(new Model_Menu("2", "Medicos", Model_Menu.MenuType.MENU));
+        listMenu1.addItem(new Model_Menu("1", "Pacientes", Model_Menu.MenuType.MENU));
+        listMenu1.addItem(new Model_Menu("4", "Recepcionista", Model_Menu.MenuType.MENU));
+
+        // ========== ESPAÇAMENTO AUTOMÁTICO ==========
+        for (int i = 0; i < 12; i++) {
+            listMenu1.addItem(new Model_Menu("", "", Model_Menu.MenuType.EMPTY));
+        }
+
+        // ========== SAIR ==========
+        listMenu1.addItem(new Model_Menu("1", "Sair", Model_Menu.MenuType.MENU));
     }
 
-    listMenu1.addItem(new Model_Menu("1", "Sair", Model_Menu.MenuType.MENU));
-}
+    // Agora igual ao Menu_Recp
+    public void initMoving(JFrame frame) {
+        this.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mousePressed(MouseEvent e) {
+                x = e.getX();
+                y = e.getY();
+            }
+        });
 
+        this.addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent e) {
+                frame.setLocation(e.getXOnScreen() - x, e.getYOnScreen() - y);
+            }
+        });
+    }
 
+    @Override
+    protected void paintChildren(Graphics grphcs) {
+        Graphics2D g2 = (Graphics2D) grphcs;
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        GradientPaint g = new GradientPaint(0, 0, Color.decode("#141e30"), 0, getHeight(), Color.decode("#243b55"));
+        g2.setPaint(g);
+        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
+        g2.fillRect(getWidth() - 20, 0, getWidth(), getHeight());
+        super.paintChildren(grphcs);
+    }
     @SuppressWarnings("unchecked")
     private void initComponents() {//GEN-BEGIN:initComponents
 
@@ -90,37 +122,6 @@ public class Menu extends javax.swing.JPanel {
                 .addComponent(listMenu1, javax.swing.GroupLayout.DEFAULT_SIZE, 416, Short.MAX_VALUE))
         );
     }//GEN-END:initComponents
-
-    @Override
-    protected void paintChildren(Graphics grphcs) {
-        Graphics2D g2 = (Graphics2D) grphcs;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        GradientPaint g = new GradientPaint(0, 0, Color.decode("#1CB5E0"), 0, getHeight(), Color.decode("#000046"));
-        g2.setPaint(g);
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
-        g2.fillRect(getWidth() - 20, 0, getWidth(), getHeight());
-        super.paintChildren(grphcs);
-    }
-
-    private int x;
-    private int y;
-
-    public void initMoving(JFrame fram) {
-        panelMoving.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mousePressed(MouseEvent me) {
-                x = me.getX();
-                y = me.getY();
-            }
-
-        });
-        panelMoving.addMouseMotionListener(new MouseMotionAdapter() {
-            @Override
-            public void mouseDragged(MouseEvent me) {
-                fram.setLocation(me.getXOnScreen() - x, me.getYOnScreen() - y);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;

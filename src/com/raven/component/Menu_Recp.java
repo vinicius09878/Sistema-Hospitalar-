@@ -63,19 +63,16 @@ public class Menu_Recp extends javax.swing.JPanel {
         });
     }
 
+    
     @Override
-    protected void paintComponent(Graphics g) {
-        Graphics2D g2 = (Graphics2D) g;
+    protected void paintChildren(Graphics grphcs) {
+        Graphics2D g2 = (Graphics2D) grphcs;
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-        GradientPaint gr = new GradientPaint(
-            0, 0, new Color(58, 98, 215), 
-            0, getHeight(), new Color(136, 158, 234)
-        );
-
-        g2.setPaint(gr);
+        GradientPaint g = new GradientPaint(0, 0, Color.decode("#141e30"), 0, getHeight(), Color.decode("#243b55"));
+        g2.setPaint(g);
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
-        super.paintComponent(g);
+        g2.fillRect(getWidth() - 20, 0, getWidth(), getHeight());
+        super.paintChildren(grphcs);
     }
 
 

@@ -1,9 +1,12 @@
 package com.raven.form;
 
+import dao.PacienteDAO;
 import java.awt.Component;
-import javax.swing.JTable;
-import javax.swing.table.TableCellEditor;
 import javax.swing.AbstractCellEditor;
+import javax.swing.JTable;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellEditor;
 
 public class TableActionCellEditorPaciente extends AbstractCellEditor implements TableCellEditor {
 
@@ -12,7 +15,6 @@ public class TableActionCellEditorPaciente extends AbstractCellEditor implements
 
     public TableActionCellEditorPaciente(JTable table) {
 
-        // Implementação REAL das ações do paciente
         this.event = new TableActionEvent() {
 
             @Override
@@ -29,8 +31,27 @@ public class TableActionCellEditorPaciente extends AbstractCellEditor implements
 
             @Override
             public void onDelete(int row) {
+
                 int id = Integer.parseInt(table.getValueAt(row, 0).toString());
-                new FormAgendarConsulta(id).setVisible(true);
+
+                int opcao = JOptionPane.showConfirmDialog(
+                        table,
+                        "Deseja realmente excluir este paciente?",
+                        "Confirmação",
+                        JOptionPane.YES_NO_OPTION
+                );
+
+                if (opcao == JOptionPane.YES_OPTION) {
+
+                    // DELETA NO BANCO
+                    PacienteDAO dao = new PacienteDAO();
+                    dao.deletar(id);
+
+                    // REMOVE DA TABELA
+                    DefaultTableModel model =
+                            (DefaultTableModel) table.getModel();
+                    model.removeRow(row);
+                }
             }
         };
 
@@ -45,7 +66,8 @@ public class TableActionCellEditorPaciente extends AbstractCellEditor implements
     }
 
     @Override
-    public Component getTableCellEditorComponent(JTable table, Object value,
+    public Component getTableCellEditorComponent(
+            JTable table, Object value,
             boolean isSelected, int row, int column) {
 
         panel.initEvent(event, row);
@@ -57,4 +79,3 @@ public class TableActionCellEditorPaciente extends AbstractCellEditor implements
         return panel;
     }
 }
-    

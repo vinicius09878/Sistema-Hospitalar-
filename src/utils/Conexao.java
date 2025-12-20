@@ -16,6 +16,7 @@ public class Conexao {
         } catch (ClassNotFoundException | SQLException ex) {
             System.out.println("Erro ao conectar ao MySQL: " + ex.getMessage());
             return null;
+            //OI
         }
     }
 }

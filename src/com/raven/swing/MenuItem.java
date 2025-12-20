@@ -14,7 +14,9 @@ public class MenuItem extends javax.swing.JPanel {
 
     public MenuItem(Model_Menu data) {
         initComponents();
+        
         setOpaque(false);
+          lbName.setFont(new Font("sansserif", Font.BOLD, 10));
         if (data.getType() == Model_Menu.MenuType.MENU) {
             lbIcon.setIcon(data.toIcon());
             lbName.setText(data.getName());

@@ -26,6 +26,7 @@ public class ListMenu<E extends Object> extends JList<E> {
     public ListMenu() {
         model = new DefaultListModel();
         setModel(model);
+          setFont(new java.awt.Font("sansserif", 0, 16));
         addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent me) {
